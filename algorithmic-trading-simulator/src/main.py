@@ -8,6 +8,7 @@ from src.api.assets import router as assets_router
 from src.api.portfolio import router as portfolio_router
 from src.api.trading import router as trading_router
 from src.api.websocket import router as websocket_router
+from src.api.predictions import router as predictions_router
 
 from src.core.config import get_settings
 from src.core.cache import close_redis
@@ -29,6 +30,7 @@ app.include_router(assets_router)
 app.include_router(trading_router)
 app.include_router(portfolio_router)
 app.include_router(websocket_router)
+app.include_router(predictions_router)
 
 
 @app.get("/health", tags=["system"])

@@ -1,295 +1,301 @@
-
 <div align="center">
 
-# ⚡ Algorithmic Trading Simulator
+# Algorithmic Trading Simulator
 
-### A virtual trading platform built with Python & FastAPI
+### A virtual trading platform built with FastAPI, PostgreSQL, Redis and Python
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&pause=1000&color=00D4AA&center=true&vCenter=true&width=650&lines=Simulate+the+Stock+Market;Build+Virtual+Portfolios;Execute+Buy+%26+Sell+Trades;Track+Your+Financial+Performance" alt="Typing animation" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&center=true&vCenter=true&width=700&lines=Simulate+Stock+and+Crypto+Trading;Manage+Virtual+Portfolios;Explore+Market+Data+and+ML+Forecasting" alt="Typing SVG" />
 
-<br/>
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Async_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
-
-<br/>
-
-![Status](https://img.shields.io/badge/Project-In_Development-orange?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-336791)
+![Redis](https://img.shields.io/badge/Cache-Redis-DC382D)
+![SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy-red)
+![Pydantic](https://img.shields.io/badge/Validation-Pydantic-E92063)
+![WebSocket](https://img.shields.io/badge/Realtime-WebSockets-black)
+![Alembic](https://img.shields.io/badge/Migrations-Alembic-6BA81E)
+![Pytest](https://img.shields.io/badge/Testing-Pytest-0A9EDC)
 
 </div>
 
 ---
 
-## 📈 Overview
+## 📌 Project Overview
 
-**Algorithmic Trading Simulator** is a backend-driven virtual trading platform designed to simulate financial market interactions without using real money.
+The **Algorithmic Trading Simulator** is a backend application for experimenting with stock and cryptocurrency trading without using real money. It provides user authentication, virtual wallets, market-price retrieval, trade execution, and portfolio tracking.
 
-The application allows users to explore trading workflows, manage virtual funds, interact with market data, execute simulated trades, and monitor their portfolio performance through a structured REST API.
+The project is designed with a modular FastAPI architecture. PostgreSQL stores persistent application data, SQLAlchemy manages database operations, and external market data is retrieved through Alpha Vantage.
 
-The project focuses on building a reliable trading backend with asynchronous operations, secure authentication, financial transaction integrity, and real-time market data capabilities.
+Additional development work includes Redis-based price caching, database migrations, WebSocket price updates, and an experimental machine-learning prediction endpoint. These extensions should be considered enabled only after their code has been integrated, configured, and tested in the target repository.
 
-> 💡 Learn how trading systems work — experiment with markets — manage risk — without risking real capital.
+## ✨ Features
 
----
-
-## ✨ Core Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 🔐 Authentication
-Secure user registration and login with token-based authentication.
-
-</td>
-<td width="50%">
-
-### 💰 Virtual Wallet
-Manage simulated funds and monitor available trading balance.
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 📊 Market Data
-Retrieve stock information and market prices through external market data APIs.
-
-</td>
-<td width="50%">
-
-### ⚡ Trade Execution
-Simulate buy and sell operations with balance and asset validation.
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 📁 Portfolio Management
-Track holdings, invested capital, available cash, and portfolio value.
-
-</td>
-<td width="50%">
-
-### 🔄 Real-Time Updates
-WebSocket-based market price streaming for live price updates.
-
-</td>
-</tr>
-</table>
-
----
+| Feature | Description |
+|---|---|
+| 🔐 Authentication | User registration, login, password hashing and JWT-based access control. |
+| 👛 Virtual Wallet | A wallet for each user to manage simulated funds. |
+| 📈 Market Data | Retrieves market prices through the Alpha Vantage API. |
+| 💱 Trade Execution | Supports simulated buy and sell transactions with balance and quantity validation. |
+| 📊 Portfolio | Tracks holdings, transactions and portfolio value. |
+| ⚡ Redis Caching | Caches market-price responses to reduce repeated external API calls. |
+| 🔄 WebSockets | Provides a real-time communication channel for price updates. |
+| 🤖 ML Forecasting Extension | Experimental next-day price forecasting using a Scikit-learn regression model. |
+| 🗃️ Database Migrations | Alembic-based schema versioning. |
+| 🧪 Testing | Pytest-based unit and API tests. |
 
 ## 🏗️ Architecture
 
-The project follows a modular, layered architecture to separate API endpoints, business logic, database operations, and external service integrations.
-
 ```mermaid
 flowchart TD
-
-    A[Client / Frontend] --> B[FastAPI Application]
-
-    B --> C[API Layer]
-
-    C --> D[Authentication]
-    C --> E[Market Data]
-    C --> F[Trading]
-    C --> G[Portfolio]
-    C --> H[WebSocket]
-
-    D --> I[Service Layer]
+    A[Client] --> B[FastAPI Application]
+    B --> C[API Routers]
+    C --> D[Authentication Service]
+    C --> E[Trading Service]
+    C --> F[Portfolio Service]
+    C --> G[Pricing Service]
+    C --> H[Prediction Service]
+    D --> I[(PostgreSQL)]
     E --> I
     F --> I
-    G --> I
-    H --> I
-
-    I --> J[SQLAlchemy ORM]
-
-    J --> K[(PostgreSQL)]
-
-    E --> L[External Market API]
-    H --> M[Real-Time Price Stream]
+    G --> J[(Redis Cache)]
+    G --> K[Alpha Vantage API]
+    H --> K
+    B --> L[WebSocket Endpoint]
 ```
 
-### Architecture Principles
+### Main layers
 
-- **Separation of Concerns** — API routes, services, models, and schemas have distinct responsibilities.
-- **Transactional Integrity** — financial operations should be handled atomically.
-- **Concurrency Safety** — prevent conflicting trades from modifying the same wallet simultaneously.
-- **Asynchronous Processing** — use async operations for external API calls and concurrent workloads.
-- **Scalability** — maintain a modular structure that supports future extensions.
+- **API layer:** Handles HTTP requests, validates input and returns responses.
+- **Service layer:** Contains business logic for authentication, pricing, trading and portfolio operations.
+- **Model layer:** Defines SQLAlchemy database models.
+- **Database layer:** Stores users, wallets, assets and transactions in PostgreSQL.
+- **Caching layer:** Uses Redis to cache frequently requested market prices.
+- **External services:** Alpha Vantage supplies market data.
 
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
+## 🧰 Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| 🐍 Python | Core programming language |
-| 🚀 FastAPI | Backend REST API framework |
-| 🗄️ PostgreSQL | Relational database |
-| 🔗 SQLAlchemy 2.0 | Database ORM |
-| 📦 Pydantic v2 | Validation and data schemas |
-| 🔑 JWT | Authentication and authorization |
-| 🔒 Passlib | Password hashing |
-| 🌐 HTTPX | Async external API requests |
-| 📡 WebSockets | Real-time price communication |
-| 🧪 Pytest | Testing framework |
-| 🛠️ Alembic | Database migrations |
+| Python 3.10+ | Main programming language |
+| FastAPI | REST API framework |
+| PostgreSQL | Relational database |
+| SQLAlchemy 2.0 | ORM and database interaction |
+| Pydantic v2 | Request and response validation |
+| JWT | Authentication and authorization |
+| Passlib | Password hashing |
+| HTTPX | Asynchronous HTTP requests |
+| Alpha Vantage | External market data |
+| Redis | Price caching |
+| WebSockets | Real-time client communication |
+| Alembic | Database migrations |
+| Pytest | Automated testing |
+| NumPy / Scikit-learn | Experimental ML forecasting |
 
-</div>
-
----
-
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
-algorithmic-trading-simulator/
+algorithmic_trading_simulator/
 │
 ├── src/
+│   ├── api/
+│   │   ├── assets.py
+│   │   ├── auth.py
+│   │   ├── portfolio.py
+│   │   ├── trading.py
+│   │   ├── websocket.py
+│   │   └── predictions.py
 │   │
 │   ├── core/
 │   │   ├── config.py
 │   │   ├── database.py
-│   │   └── security.py
+│   │   ├── security.py
+│   │   └── cache.py
 │   │
 │   ├── models/
-│   │   ├── user.py
-│   │   ├── wallet.py
 │   │   ├── asset.py
-│   │   └── transaction.py
+│   │   ├── transaction.py
+│   │   ├── user.py
+│   │   └── wallet.py
 │   │
 │   ├── schemas/
+│   │   ├── asset.py
+│   │   ├── transaction.py
 │   │   ├── user.py
 │   │   ├── wallet.py
-│   │   ├── asset.py
-│   │   └── transaction.py
+│   │   └── prediction.py
 │   │
 │   ├── services/
 │   │   ├── auth_service.py
+│   │   ├── portfolio_service.py
 │   │   ├── pricing_service.py
 │   │   ├── trade_service.py
-│   │   └── portfolio_service.py
-│   │
-│   ├── api/
-│   │   ├── auth.py
-│   │   ├── assets.py
-│   │   ├── trading.py
-│   │   ├── portfolio.py
-│   │   └── websocket.py
+│   │   └── prediction_service.py
 │   │
 │   └── main.py
 │
+├── migrations/
+│   ├── env.py
+│   ├── script.py.mako
+│   └── versions/
+│
 ├── tests/
+│   ├── test_api_integration.py
+│   ├── test_assets_api.py
+│   ├── test_auth.py
+│   ├── test_portfolio_service.py
+│   ├── test_pricing_service.py
+│   ├── test_trade_service.py
+│   ├── test_websocket.py
+│   └── test_redis_cache.py
 │
-├── alembic/
-│
+├── alembic.ini
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
----
+> The tree shows the intended extended structure. Keep only files that actually exist in your current repository; in particular, a migration environment is not the same as a generated migration revision.
 
-## 🔄 Trading Workflow
+## 🔄 Core Workflows
 
-### Buy Assets
+### 1. User registration and authentication
 
-```mermaid
-flowchart TD
+1. A user submits registration details.
+2. The application validates the input.
+3. The password is hashed before storage.
+4. A user record and associated virtual wallet are created.
+5. On successful login, the API issues a JWT access token.
+6. Protected endpoints validate the token before processing requests.
 
-    A[User Requests Buy Order] --> B[Validate User]
-    B --> C[Fetch Market Price]
-    C --> D[Calculate Total Cost]
-    D --> E{Sufficient Balance?}
+### 2. Buy transaction
 
-    E -->|No| F[Reject Transaction]
-    E -->|Yes| G[Lock Wallet]
+1. The user submits an asset symbol and quantity.
+2. The application obtains the relevant asset price.
+3. The total transaction value is calculated.
+4. The wallet balance is checked.
+5. If sufficient funds are available, the wallet is debited.
+6. The transaction is recorded and the portfolio holdings are updated.
 
-    G --> H[Deduct Virtual Balance]
-    H --> I[Update Asset Holdings]
-    I --> J[Create Transaction Record]
-    J --> K[Commit Database Transaction]
-    K --> L[Trade Successful]
+### 3. Sell transaction
+
+1. The user submits the asset symbol and quantity to sell.
+2. The application checks the user's available holdings.
+3. The sale value is calculated using the applicable price.
+4. The wallet is credited.
+5. The sell transaction is recorded and holdings are reduced.
+
+### 4. Portfolio tracking
+
+The portfolio service uses the user's recorded transactions and asset information to determine holdings and calculate portfolio value. The exact valuation freshness depends on whether the implementation refreshes asset prices before calculating the response.
+
+## ⚡ Redis Price Caching
+
+Redis can reduce repeated calls to the external market-data provider.
+
+**Intended cache flow:**
+
+1. The pricing service checks Redis for the requested symbol.
+2. If a fresh cached value exists, it is returned.
+3. If there is no fresh value, the service requests the price from Alpha Vantage.
+4. A successful response is cached for later requests.
+5. If the external provider is temporarily unavailable, a recently cached value may be used as a fallback when available.
+
+The proposed configuration uses a short fresh-cache lifetime (60 seconds) and a longer stale fallback lifetime (up to 300 seconds). These values are configuration choices, not guarantees about market-price freshness.
+
+### Start Redis locally
+
+```bash
+docker run -d --name trading-redis -p 6379:6379 redis:7-alpine
 ```
 
-### Sell Assets
+Check that Redis is responding:
 
-```mermaid
-flowchart TD
-
-    A[User Requests Sell Order] --> B[Validate Asset Holdings]
-    B --> C[Fetch Current Price]
-    C --> D[Calculate Sale Value]
-
-    D --> E{Sufficient Holdings?}
-
-    E -->|No| F[Reject Transaction]
-    E -->|Yes| G[Lock Wallet & Asset]
-
-    G --> H[Update Asset Quantity]
-    H --> I[Credit Virtual Balance]
-    I --> J[Create Transaction Record]
-    J --> K[Commit Transaction]
-    K --> L[Trade Successful]
+```bash
+docker exec -it trading-redis redis-cli ping
 ```
 
----
+Expected output:
 
-## 📡 API Overview
+```text
+PONG
+```
 
-The application exposes RESTful endpoints for user authentication, market data, trading operations, and portfolio management.
+## 🤖 Experimental ML Price Forecasting
 
-| Module | Endpoint | Method | Description |
-|---|---|---|---|
-| Authentication | `/auth/register` | `POST` | Register a new user |
-| Authentication | `/auth/login` | `POST` | Authenticate user |
-| Assets | `/assets` | `GET` | List supported assets |
-| Market Data | `/assets/{symbol}/price` | `GET` | Retrieve market price |
-| Trading | `/trades/buy` | `POST` | Execute simulated buy |
-| Trading | `/trades/sell` | `POST` | Execute simulated sell |
-| Portfolio | `/portfolio` | `GET` | Retrieve user portfolio |
-| Portfolio | `/portfolio/history` | `GET` | Retrieve trade history |
-| WebSocket | `/ws/prices` | `WS` | Stream real-time prices |
+An optional machine-learning extension can estimate the next trading day's closing price using historical daily closing prices from Alpha Vantage.
 
-> 📝 Endpoint paths may evolve as the implementation progresses.
+**Proposed workflow:**
 
----
+1. Retrieve historical daily closing-price data.
+2. Sort the observations from oldest to newest.
+3. Create features using a rolling window of the previous five closing prices.
+4. Split the data chronologically into training and validation portions.
+5. Train a `RandomForestRegressor`.
+6. Evaluate the model on the held-out observations.
+7. Refit using the available historical data and generate the next-step estimate.
+
+**Proposed model configuration:**
+
+| Parameter | Value |
+|---|---:|
+| Model | RandomForestRegressor |
+| Estimators | 200 |
+| Maximum depth | 8 |
+| Minimum samples per leaf | 2 |
+| Lookback window | 5 trading days |
+| Validation split | 80% train / 20% validation |
+| Forecast horizon | Next trading day |
+
+The forecast is experimental and should not be treated as reliable investment guidance. A model trained only on recent closing prices does not account for all factors that affect markets. Any displayed estimate range is an approximation based on model validation errors, not a guaranteed confidence interval.
+
+## 🔌 API Overview
+
+The following routes describe the intended API layout. Confirm the exact paths and methods in the current source code or through the FastAPI Swagger page at `/docs`.
+
+| Area | Endpoint | Purpose |
+|---|---|---|
+| Authentication | `POST /api/auth/register` | Register a user |
+| Authentication | `POST /api/auth/login` | Log in and receive a token |
+| Authentication | `GET /api/auth/me` | Get the authenticated user's details |
+| Authentication | `GET /api/auth/wallet` | Retrieve wallet details |
+| Assets | `GET /api/assets/{symbol}/price` | Retrieve an asset price |
+| Trading | `POST /api/trading/trade` | Submit a trade |
+| Trading | `GET /api/trading/transactions` | Retrieve transaction history |
+| Portfolio | `GET /api/portfolio/` | Retrieve portfolio information |
+| Predictions | `GET /api/predictions/{symbol}` | Experimental next-day price estimate |
+
+The WebSocket endpoint is intended for price updates. Verify its exact path in `src/api/websocket.py` and the router registration in `src/main.py`. The WebSocket stream may use simulated prices; it should not be described as a direct live Alpha Vantage stream unless the implementation explicitly connects those sources.
 
 ## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- PostgreSQL
+- Redis (if Redis caching is enabled)
+- An Alpha Vantage API key
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/algorithmic-trading-simulator.git
-
-cd algorithmic-trading-simulator
+git clone <your-repository-url>
+cd algorithmic_trading_simulator
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
-
-**macOS / Linux**
+macOS / Linux:
 
 ```bash
 source venv/bin/activate
 ```
 
-**Windows**
+Windows:
 
 ```bash
 venv\Scripts\activate
@@ -303,240 +309,152 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root.
+Create a `.env` file using `.env.example` as a reference.
+
+Example configuration:
 
 ```env
-DATABASE_URL=postgresql://username:password@localhost:5432/trading_db
-
-SECRET_KEY=your_secret_key
-
-ALPHA_VANTAGE_API_KEY=your_market_api_key
+DATABASE_URL=postgresql+psycopg://username:password@localhost:5432/trading_simulator
+SECRET_KEY=replace_with_a_secure_secret
+ALPHA_VANTAGE_API_KEY=your_alpha_vantage_api_key
+REDIS_URL=redis://localhost:6379/0
 ```
 
-### 5. Run the application
+Use the exact variable names expected by `src/core/config.py`. Never commit your real `.env` file or API keys to GitHub.
+
+### 5. Start PostgreSQL and Redis
+
+Ensure PostgreSQL is running and the configured database exists.
+
+If Redis caching is enabled, start Redis using Docker:
+
+```bash
+docker run -d --name trading-redis -p 6379:6379 redis:7-alpine
+```
+
+### 6. Apply database migrations
+
+If Alembic has been configured and a migration revision has been generated, run:
+
+```bash
+alembic upgrade head
+```
+
+If no revision exists yet, create one after confirming that Alembic can import the current models and connect to the intended database:
+
+```bash
+alembic revision --autogenerate -m "initial schema"
+alembic upgrade head
+```
+
+Review the generated migration before applying it. Do not assume that adding model constraints automatically updates an existing database.
+
+### 7. Run the application
 
 ```bash
 uvicorn src.main:app --reload
 ```
 
-The backend will start at:
+Open the interactive API documentation:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8000/docs
 ```
 
-### 6. Explore the API documentation
+## 🧪 Running Tests
 
-FastAPI automatically generates interactive API documentation.
+Run the test suite with:
 
-| Documentation | URL |
-|---|---|
-| Swagger UI | http://127.0.0.1:8000/docs |
-| ReDoc | http://127.0.0.1:8000/redoc |
+```bash
+pytest
+```
 
----
-
-## 🧪 Testing
-
-Tests are written using **Pytest** to validate business logic, API behavior, transaction integrity, and edge cases.
-
-Run the test suite:
+For a more detailed report:
 
 ```bash
 pytest -v
 ```
 
-Run with coverage:
+Tests that depend on PostgreSQL-specific behaviour, such as row-level locking, should be run against PostgreSQL. SQLite-based tests alone do not prove that PostgreSQL concurrency behaviour works correctly.
+
+## 🔒 Security and Data Integrity
+
+- Passwords should be stored as secure hashes, never as plain text.
+- Protected routes should validate JWT access tokens.
+- Trade quantities and prices should be positive.
+- Wallet balances should not become negative.
+- Buy and sell operations should update balances and transactions consistently.
+- Database transactions and appropriate row-level locking can help prevent concurrent trades from spending the same funds.
+- API keys and secret values must be kept in environment variables.
+- Validate all client input before processing trades.
+
+## 🗃️ Database Migrations
+
+Alembic tracks database schema changes over time. Generated migration scripts should be reviewed and committed to version control along with the model changes that require them.
+
+Typical workflow:
 
 ```bash
-pytest --cov=src --cov-report=term-missing
+alembic revision --autogenerate -m "describe schema change"
+alembic upgrade head
 ```
 
-### Testing Focus
+To inspect the current revision:
 
-- Authentication and authorization
-- Wallet balance validation
-- Invalid trading inputs
-- Buy and sell calculations
-- Concurrent trade execution
-- Transaction consistency
-- Market API failure handling
-- Portfolio calculations
-- WebSocket connections
+```bash
+alembic current
+```
 
----
+To view migration history:
 
-## 🛡️ Financial Integrity
+```bash
+alembic history
+```
 
-Financial operations require special care to prevent inconsistent data.
+A configured `migrations/` folder and `alembic.ini` do not by themselves mean that an initial migration has been generated or applied.
 
-The simulator aims to maintain:
-
-- Atomic buy and sell transactions
-- Accurate wallet balances
-- Valid asset holdings
-- Consistent transaction records
-- Protection against concurrent balance updates
-- Decimal-based financial calculations
-
-A trade should never partially complete.
-
-For example, if a buy order deducts the user's wallet balance but fails to update their holdings, the entire database transaction should roll back.
-
----
-
-## 🗺️ Development Roadmap
+## 🛣️ Development Roadmap
 
 ```mermaid
-timeline
-    title Algorithmic Trading Simulator Development
-
-    Week 1 : Project Foundation
-            : Authentication
-            : Database Models
-            : Wallet System
-
-    Week 2 : Market Data Integration
-            : Pricing Service
-            : External API Handling
-
-    Week 3 : Trading Engine
-            : Buy & Sell Operations
-            : Portfolio Management
-
-    Week 4 : WebSocket Streaming
-            : Integration Testing
-            : Error Handling
-            : Final Documentation
+flowchart LR
+    A[Foundation and Database] --> B[Authentication and Wallet]
+    B --> C[Market Data Integration]
+    C --> D[Trading and Portfolio]
+    D --> E[WebSocket Updates]
+    E --> F[Testing and Optimization]
+    F --> G[Redis and ML Extensions]
 ```
 
-<table>
-<tr>
-<td>
+## 👥 Team Contributions
 
-### 🟢 Week 1
-**Foundation**
-
-- Project architecture
-- Database configuration
-- User authentication
-- Wallet creation
-- Core models
-
-</td>
-<td>
-
-### 🔵 Week 2
-**Market Data**
-
-- Stock price API
-- Async HTTP requests
-- Price validation
-- API failure handling
-
-</td>
-</tr>
-
-<tr>
-<td>
-
-### 🟣 Week 3
-**Trading Engine**
-
-- Buy and sell operations
-- Wallet locking
-- Transaction ledger
-- Portfolio calculation
-
-</td>
-<td>
-
-### 🟠 Week 4
-**Integration**
-
-- WebSocket streaming
-- Integration tests
-- Error handling
-- Performance improvements
-
-</td>
-</tr>
-</table>
-
----
-
-## 👥 Team & Contributions
-
-This project is developed collaboratively with responsibilities divided across independent modules.
+Update the following responsibilities to match the work actually completed by each team member.
 
 | Role | Responsibility |
 |---|---|
-| Project Lead & Integration | Architecture, coordination, integration, code review |
-| Database & Authentication | Models, database relationships, JWT authentication |
-| Market Data & Pricing | External API integration and price retrieval |
-| Trading Engine & Portfolio | Buy/sell logic and portfolio calculations |
-| WebSocket & QA | Real-time streaming, automated testing, quality assurance |
+| Project Lead & Integration | Overall architecture, integration of modules, API coordination, debugging and documentation. |
+| Database & Authentication | Database models, user registration and login, password hashing, JWT authentication and wallet creation. |
+| Market Data & Pricing | Alpha Vantage integration, asynchronous HTTP requests, price retrieval and error handling. |
+| Trading Engine & Portfolio | Buy/sell logic, wallet validation, transaction history, holdings and portfolio calculations. |
+| WebSocket & QA | WebSocket communication, testing, integration checks and issue fixing. |
 
----
+## 🔮 Future Enhancements
 
-## 🤝 Development Workflow
-
-We follow a collaborative Git workflow with feature branches and pull requests.
-
-### Branch Naming
-
-```text
-feature/authentication
-feature/pricing-service
-feature/trading-engine
-feature/websocket-streaming
-```
-
-### Commit Convention
-
-We use Conventional Commits:
-
-```text
-feat: add stock price retrieval
-fix: correct wallet balance validation
-test: add pricing service tests
-docs: update api documentation
-refactor: improve trade service structure
-chore: initialize project configuration
-```
-
----
-
-## 📌 Future Enhancements
-
-- 📉 Historical price charts
-- 📊 Advanced portfolio analytics
-- 🧮 Profit and loss calculations
-- 🏆 Trading performance rankings
-- 📈 Multiple asset classes
-- 🔔 Price alerts
-- 🧠 Algorithmic trading strategies
-- ⚡ Redis-based market data caching
-- 📱 Frontend dashboard integration
-
----
+- Improve forecasting with additional market indicators and more historical data.
+- Persist trained ML models rather than training on every prediction request.
+- Add caching and rate-limit handling for prediction requests.
+- Add richer portfolio analytics and performance charts.
+- Add more comprehensive integration and concurrency tests.
+- Add deployment automation and monitoring.
+- Support additional market-data providers.
 
 ## ⚠️ Disclaimer
 
-This application is designed strictly for educational and simulation purposes.
-
-It does not execute real financial transactions and should not be considered financial advice.
-
-All trades, balances, and investment activities are virtual.
+This project is an educational trading simulator. It does not execute real trades and its experimental machine-learning forecasts are not financial advice. Market data may be delayed, limited by the provider's API plan, or unavailable.
 
 ---
 
 <div align="center">
 
-### Built with ⚡, Python, and a passion for financial technology.
-
-**Algorithmic Trading Simulator**
-
-*Simulate. Analyze. Trade. Learn.*
+**Built as an educational backend project using Python and FastAPI.**
 
 </div>

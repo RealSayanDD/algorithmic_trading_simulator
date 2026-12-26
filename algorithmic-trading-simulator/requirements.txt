@@ -22,3 +22,6 @@ python-multipart
 httpx
 pytest
 pytest-asyncio
+
+# Message broker and caching
+redis>=5.0.0

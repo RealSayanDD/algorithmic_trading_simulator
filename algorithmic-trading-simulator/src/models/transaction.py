@@ -28,25 +28,25 @@ class Transaction(Base):
     __table_args__ = (
         CheckConstraint(
             "quantity > 0",
-            name="ck_transactions_quantity_positive"
+            name="ck_transactions_quantity_positive",
         ),
         CheckConstraint(
             "price > 0",
-            name="ck_transactions_price_positive"
+            name="ck_transactions_price_positive",
         ),
         CheckConstraint(
             "total_value > 0",
-            name="ck_transactions_total_positive"
+            name="ck_transactions_total_value_positive",
         ),
         Index(
             "ix_transactions_user_asset",
             "user_id",
-            "asset_id"
+            "asset_id",
         ),
         Index(
             "ix_transactions_user_created",
             "user_id",
-            "created_at"
+            "created_at",
         ),
     )
 
@@ -54,12 +54,12 @@ class Transaction(Base):
 
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False
+        nullable=False,
     )
 
     asset_id: Mapped[int] = mapped_column(
         ForeignKey("assets.id"),
-        nullable=False
+        nullable=False,
     )
 
     side: Mapped[TransactionSide] = mapped_column(
@@ -70,28 +70,28 @@ class Transaction(Base):
                 item.value for item in enum_type
             ],
         ),
-        nullable=False
+        nullable=False,
     )
 
     quantity: Mapped[Decimal] = mapped_column(
         Numeric(20, 8),
-        nullable=False
+        nullable=False,
     )
 
     price: Mapped[Decimal] = mapped_column(
         Numeric(20, 8),
-        nullable=False
+        nullable=False,
     )
 
     total_value: Mapped[Decimal] = mapped_column(
         Numeric(20, 8),
-        nullable=False
+        nullable=False,
     )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
-        nullable=False
+        nullable=False,
     )
 
     user: Mapped["User"] = relationship(

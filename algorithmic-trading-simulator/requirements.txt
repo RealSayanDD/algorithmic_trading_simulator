@@ -25,3 +25,7 @@ pytest-asyncio
 
 # Message broker and caching
 redis>=5.0.0
+
+# Machine Learning and Stock Price Prediction
+numpy
+scikit-learn

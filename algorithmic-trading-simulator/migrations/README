@@ -1,0 +1,15 @@
+Database migrations are managed using Alembic.
+
+Migration files are stored in the versions directory.
+
+To generate a migration:
+alembic revision --autogenerate -m "description"
+
+To apply migrations:
+alembic upgrade head
+
+To check the current revision:
+alembic current
+
+To view migration history:
+alembic history
